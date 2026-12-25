@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World for Jody ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(145deg,#ffe5f0,#dff3ff);
+color:#755b79;
+text-align:center;
+}
+section{
+padding:45px 20px;
+min-height:80vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+h1{color:#cf80a9;font-size:34px}
+h2{color:#79a9d0}
+p{line-height:2}
+.card{
+background:#ffffffdf;
+border-radius:25px;
+padding:25px;
+margin:15px auto;
+width:100%;
+max-width:430px;
+box-shadow:0 8px 25px #b8a8c533;
+}
+button{
+border:0;
+border-radius:30px;
+padding:14px 25px;
+background:#d78fb6;
+color:white;
+font-size:16px;
+margin:12px;
+cursor:pointer;
+}
+.blue{background:#83b9dc}
+.hidden{display:none}
+.envelope{
+font-size:100px;
+cursor:pointer;
+animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+50%{transform:translateY(-12px)}
+}
+.memory{
+background:#f8f7ff;
+padding:20px;
+margin:12px 0;
+border-radius:18px;
+}
+.heart{
+position:fixed;
+bottom:-30px;
+animation:rise 5s linear forwards;
+pointer-events:none;
+}
+@keyframes rise{
+to{transform:translateY(-110vh);opacity:0}
+}
+footer{padding:25px;color:#a17eaa}
+</style>
+</head>
+<body>
+
+<section>
+<div class="card">
+<h1>For Jody ♡</h1>
+<h2>A little world made for you</h2>
+<p>
+مش مجرد لينك عادي...
+دي حتة صغيرة من قلبي معمولة مخصوص ليكي.
+</p>
+<p>Ready for your surprise? 🩷</p>
+<button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+Open your surprise ♡
+</button>
+</div>
+</section>
+
+<section id="letter">
+<h1>Your little letter 💌</h1>
+<div class="envelope" onclick="openLetter()">💌</div>
+<p>دوسي على الظرف عشان تفتحي جوابك!</p>
+
+<div class="card hidden" id="message">
+<h2>To my Jody ♡</h2>
+<p>
+يا جودي، أنا مش عارفة أبدأ كلامي منين،
+بس عايزة أقولك إن وجودك في حياتي من
+الحاجات الحلوة اللي بحمد ربنا عليها.
+<br>
+عايزاكي دايمًا مبسوطة وناجحة ومحققة
+كل اللي نفسك فيه.
+<br>
+مهما حصل، أتمنى نفضل نضحك ونهزر
+ونعيش ذكريات جديدة كتير سوا.
+<br>
+بحبك يا قدري ويا حبيبي،
+وافتكري إن الكول سنتر بتاعك شغال
+25 ساعة 😂🩷
+</p>
+<h2>Love you forever ♡</h2>
+</div>
+</section>
+
+<section>
+<h1>Our memories 📸</h1>
+<div class="card">
+<div class="memory">
+<h2>♡ Our funniest moments</h2>
+<p>كل ضحكة وكل هزار وكل موقف مش بننساه.</p>
+</div>
+<div class="memory">
+<h2>♡ Our little secrets</h2>
+<p>حكاياتنا اللي محدش يفهمها غيرنا 😂</p>
+</div>
+<div class="memory">
+<h2>♡ More memories to come</h2>
+<p>لسه في ذكريات كتير مستنيانا.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h1>One last surprise 🎁</h1>
+<div class="card">
+<p>في حاجة أخيرة عايزة أقولها ليكي...</p>
+<button class="blue" onclick="showSurprise()">
+Click here ♡
+</button>
+<div id="final" class="hidden">
+<h1>You're special! 🩷</h1>
+<p>
+أتمنى السنة الجديدة تكون مليانة
+فرحة ونجاح وضحك وأيام حلوة.
+</p>
+<h2>بقيمتك وجمالك تحلو الحياة يا جودي ♡</h2>
+<p>Made with love, just for you 🩵</p>
+</div>
+</div>
+</section>
+
+<footer>
+A little world for my favorite girl ♡
+</footer>
+
+<script>
+function openLetter(){
+document.getElementById('message').classList.remove('hidden');
+document.getElementById('message').scrollIntoView({behavior:'smooth'});
+}
+function showSurprise(){
+document.getElementById('final').classList.remove('hidden');
+for(let i=0;i<20;i++){
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='💗';
+h.style.left=Math.random()*100+'%';
+h.style.animationDelay=Math.random()*2+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+}
+</script>
+</body>
+</html>
